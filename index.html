@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+
+<title>SSS Software Systems | Custom Software Development</title>
+
+<meta name="description" content="SSS Software Systems develops customized business software, catering management systems, grocery management, e-commerce and business automation solutions in India.">
+
+<meta name="keywords" content="SSS Software Systems, software development, catering software, grocery management software, Krishnagiri, custom software">
+
+<style>
+:root {
+  --bg: #080f20;
+  --surface: #101c32;
+  --blue: #397bff;
+  --cyan: #25d5e8;
+  --white: #f5f8ff;
+  --muted: #aab6ca;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,15,32,.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #24334c;
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: white;
+}
+
+.logo span {
+  color: var(--cyan);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.lang-btn {
+  padding: 9px 15px;
+  border: 1px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 30%, #173b70 0%, transparent 45%),
+    linear-gradient(135deg,#080f20,#101e38);
+}
+
+.hero-content {
+  max-width: 780px;
+  padding: 100px 0;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #315a8b;
+  padding: 7px 16px;
+  border-radius: 25px;
+  color: var(--cyan);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--cyan);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin: 5px 10px 5px 0;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,var(--blue),#2479d8);
+  color: white;
+}
+
+.btn-outline {
+  border: 1px solid #526987;
+  color: white;
+}
+
+section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.about {
+  background: #0c172a;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 30px;
+  border: 1px solid #263954;
+  border-radius: 13px;
+  background: var(--surface);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+}
+
+.card .icon {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.projects {
+  background: #0c172a;
+}
+
+.project-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.project-image {
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 52px;
+  background: linear-gradient(135deg,#173c6a,#172943);
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-info p {
+  margin-bottom: 15px;
+}
+
+.project-label {
+  color: var(--cyan);
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.why {
+  text-align: center;
+}
+
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.why-item {
+  padding: 20px;
+  border: 1px solid #263954;
+  border-radius: 10px;
+}
+
+.why-item h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.why-item p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact {
+  background: linear-gradient(135deg,#10284a,#101b31);
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.contact-details {
+  margin: 30px auto;
+  line-height: 2.2;
+}
+
+footer {
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid #263954;
+  font-size: 13px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #20c76a;
+  color: white;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  box-shadow: 0 5px 20px #0008;
+}
+
+@media(max-width:850px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .why-list { grid-template-columns: repeat(2,1fr); }
+  .nav-links { gap: 12px; }
+}
+
+@media(max-width:600px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+
+  .nav-links a { white-space: nowrap; }
+  .grid { grid-template-columns: 1fr; }
+  .why-list { grid-template-columns: 1fr 1fr; }
+  section { padding: 65px 0; }
+  .hero { min-height: 550px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">SSS <span>SOFTWARE SYSTEMS</span></a>
+
+    <nav class="nav-links">
+      <a href="#home" data-en="Home" data-ta="முகப்பு">Home</a>
+      <a href="#about" data-en="About" data-ta="எங்களைப் பற்றி">About</a>
+      <a href="#services" data-en="Services" data-ta="சேவைகள்">Services</a>
+      <a href="#projects" data-en="Projects" data-ta="திட்டங்கள்">Projects</a>
+      <a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a>
+    </nav>
+
+    <button class="lang-btn" onclick="toggleLanguage()">தமிழ்</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="tag"
+        data-en="SMART SOFTWARE. SMARTER BUSINESSES."
+        data-ta="சிறந்த மென்பொருள். சிறந்த வணிகம்.">
+        SMART SOFTWARE. SMARTER BUSINESSES.
+      </span>
+
+      <h1 data-en="Transform Your Business With <span>Smart Technology</span>"
+          data-ta="நவீன தொழில்நுட்பத்துடன் உங்கள் <span>வணிகத்தை மேம்படுத்துங்கள்</span>">
+        Transform Your Business With
+        <span>Smart Technology</span>
+      </h1>
+
+      <p data-en="We develop customized software solutions that simplify business operations, improve productivity and help businesses grow."
+         data-ta="வணிக செயல்பாடுகளை எளிமையாக்கி, உற்பத்தித்திறனை மேம்படுத்தி, உங்கள் வணிக வளர்ச்சிக்கு உதவும் தனிப்பயன் மென்பொருட்களை உருவாக்குகிறோம்.">
+        We develop customized software solutions that simplify business operations, improve productivity and help businesses grow.
+      </p>
+
+      <a href="#projects" class="btn btn-primary"
+         data-en="Explore Our Work" data-ta="எங்கள் பணிகளைப் பாருங்கள்">
+         Explore Our Work
+      </a>
+
+      <a href="#contact" class="btn btn-outline"
+         data-en="Contact Us" data-ta="எங்களைத் தொடர்புகொள்ளுங்கள்">
+         Contact Us
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-en="About SSS Software Systems"
+          data-ta="SSS Software Systems பற்றி">
+        About SSS Software Systems
+      </h2>
+    </div>
+
+    <div class="about-content">
+      <h3 data-en="Technology Built Around Your Business"
+          data-ta="உங்கள் வணிகத்திற்கான தொழில்நுட்பம்">
+        Technology Built Around Your Business
+      </h3>
+
+      <p data-en="SSS Software Systems is a software development company based in Krishnagiri, Tamil Nadu. We specialize in building practical, customized digital solutions for businesses across different industries."
+         data-ta="SSS Software Systems என்பது தமிழ்நாட்டின் கிருஷ்ணகிரியில் அமைந்துள்ள மென்பொருள் நிறுவனம். பல்வேறு துறைகளில் உள்ள வணிகங்களுக்குப் பயனுள்ள தனிப்பயன் டிஜிட்டல் தீர்வுகளை உருவாக்குகிறோம்.">
+        SSS Software Systems is a software development company based in Krishnagiri, Tamil Nadu. We specialize in building practical, customized digital solutions for businesses across different industries.
+      </p>
+
+      <p data-en="From business management applications to e-commerce platforms and intelligent automation, we focus on solving real-world business challenges through technology."
+         data-ta="வணிக மேலாண்மை செயலிகள் முதல் இ-காமர்ஸ் தளங்கள் மற்றும் தானியங்கி தீர்வுகள் வரை, தொழில்நுட்பத்தின் மூலம் வணிகச் சவால்களைத் தீர்ப்பதில் கவனம் செலுத்துகிறோம்.">
+        From business management applications to e-commerce platforms and intelligent automation, we focus on solving real-world business challenges through technology.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-en="Our Services" data-ta="எங்கள் சேவைகள்">Our Services</h2>
+      <p data-en="Technology solutions designed for your business needs."
+         data-ta="உங்கள் வணிகத் தேவைகளுக்கேற்ற தொழில்நுட்பத் தீர்வுகள்.">
+        Technology solutions designed for your business needs.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Custom Software Development</h3>
+        <p>Business-specific applications designed around your workflows and requirements.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🍽️</div>
+        <h3>Catering Management Software</h3>
+        <p>Cost estimation, ingredient management, menu planning and catering operations.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛒</div>
+        <h3>Retail & Grocery Management</h3>
+        <p>Product pricing, stock management, billing, sales analytics and restock reminders.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Web & E-commerce Development</h3>
+        <p>Modern websites, online stores and digital business platforms.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>AI & Business Automation</h3>
+        <p>Intelligent solutions, automated workflows and data-driven business applications.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Data Analytics & Reporting</h3>
+        <p>Business insights, dashboards, reporting and data management solutions.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-en="Our Projects" data-ta="எங்கள் திட்டங்கள்">Our Projects</h2>
+      <p data-en="Practical solutions developed for real business requirements."
+         data-ta="உண்மையான வணிகத் தேவைகளுக்காக உருவாக்கப்பட்ட தீர்வுகள்.">
+        Practical solutions developed for real business requirements.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card project-card">
+        <div class="project-image">🍽️</div>
+        <div class="project-info">
+          <span class="project-label">CATERING SOLUTIONS</span>
+          <h3>Catering Cost Estimation</h3>
+          <p>Customized catering application for ingredient costing, recipes, menu estimation and business operations.</p>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <div class="project-image">📦</div>
+        <div class="project-info">
+          <span class="project-label">RETAIL MANAGEMENT</span>
+          <h3>Grocery & Stock Management</h3>
+          <p>Product pricing, inventory tracking, stock alerts and sales analysis for retail businesses.</p>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <div class="project-image">🛍️</div>
+        <div class="project-info">
+          <span class="project-label">E-COMMERCE</span>
+          <h3>E-commerce Platforms</h3>
+          <p>Digital commerce solutions designed to manage products, customers and online business operations.</p>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <div class="project-image">📋</div>
+        <div class="project-info">
+          <span class="project-label">BUSINESS AUTOMATION</span>
+          <h3>Business Workflow Applications</h3>
+          <p>Custom applications for reporting, employee workflows, business tracking and operational efficiency.</p>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <div class="project-image">📱</div>
+        <div class="project-info">
+          <span class="project-label">DIGITAL MARKETING</span>
+          <h3>WhatsApp Business Automation</h3>
+          <p>Campaign automation and customer communication solutions using official WhatsApp Business APIs.</p>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <div class="project-image">📈</div>
+        <div class="project-info">
+          <span class="project-label">DATA & ANALYTICS</span>
+          <h3>Data Analytics Solutions</h3>
+          <p>Business reporting, data processing and insights to support informed decision-making.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-en="Why Choose Us?" data-ta="ஏன் எங்களைத் தேர்வு செய்ய வேண்டும்?">
+        Why Choose Us?
+      </h2>
+    </div>
+
+    <div class="why-list">
+      <div class="why-item">
+        <h3>🎯 Customized Solutions</h3>
+        <p>Software designed around your business requirements.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>⚙️ Practical Approach</h3>
+        <p>Solutions focused on real operational challenges.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>🤝 Dedicated Support</h3>
+        <p>Assistance throughout your software journey.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>📈 Scalable Technology</h3>
+        <p>Solutions that can evolve as your business grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-en="Let's Build Something Together"
+          data-ta="உங்கள் வணிகத்திற்கான தீர்வை உருவாக்குவோம்">
+        Let's Build Something Together
+      </h2>
+
+      <p data-en="Have a business challenge? Let's discuss how technology can help."
+         data-ta="உங்கள் வணிகத்தில் சவால்கள் உள்ளதா? தொழில்நுட்பம் எவ்வாறு உதவும் என்பதைப் பேசுவோம்.">
+        Have a business challenge? Let's discuss how technology can help.
+      </p>
+    </div>
+
+    <div class="contact-details">
+      <p>📍 Krishnagiri, Tamil Nadu, India</p>
+      <p>📞 +91 98422 36692</p>
+      <p>✉️ ssssoftwaresystems@gmail.com</p>
+    </div>
+
+    <a class="btn btn-primary"
+       href="https://wa.me/919842236692?text=Hello%20SSS%20Software%20Systems%2C%20I%20am%20interested%20in%20your%20software%20services."
+       target="_blank" rel="noopener">
+       Chat on WhatsApp
+    </a>
+
+    <a class="btn btn-outline"
+       href="mailto:ssssoftwaresystems@gmail.com">
+       Send an Email
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> SSS Software Systems. All Rights Reserved.
+    <br>Designed & Developed by SSS Software Systems
+  </div>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/919842236692"
+   target="_blank" rel="noopener"
+   aria-label="Contact us on WhatsApp">✆</a>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ta" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    const value = element.getAttribute("data-" + currentLanguage);
+    if (value) element.innerHTML = value;
+  });
+
+  document.querySelector(".lang-btn").textContent =
+    currentLanguage === "en" ? "தமிழ்" : "English";
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
