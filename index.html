@@ -209,6 +209,8 @@
     .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
     .btn-outline { color: var(--text); background: transparent; }
     .btn-outline:hover { color: var(--gold); background: rgba(198,161,91,.07); }
+    .catalogue-btn { border-color: var(--line); }
+    .catalogue-btn:hover { border-color: var(--gold); }
 
     /* Highlights strip */
     .highlights {
@@ -310,36 +312,46 @@
     .clients-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .clients-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-top: 42px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 46px;
     }
     .client {
-      min-height: 112px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-width: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 18px;
+      padding: 20px;
+      overflow: hidden;
       background: var(--page-bg);
       border: 1px solid var(--line);
+      border-radius: 8px;
       color: var(--text);
       font-family: "Manrope", sans-serif;
       font-size: 14px;
       font-weight: 800;
       letter-spacing: .3px;
       line-height: 1.4;
-      transition: border-color .2s;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
     }
-    .client:hover { border-color: var(--gold); }
+    .client:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
     .client img {
+      display: block;
+      width: 100%;
+      height: 100%;
       max-width: 100%;
-      max-height: 58px;
-      width: auto;
-      height: auto;
+      max-height: 100%;
       object-fit: contain;
+      object-position: center;
     }
-    .client-note { color: var(--text-muted); font-size: 13px; margin-top: 20px; }
+    .client-note { color: var(--text-muted); font-size: 13px; margin-top: 22px; }
 
     /* Approach */
     .approach-grid {
@@ -395,7 +407,8 @@
       .nav-links a { font-size: 13px; }
       .brand { min-width: auto; }
       .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .clients-grid { grid-template-columns: repeat(3, 1fr); }
+      .clients-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      .client { padding: 16px; }
       .approach-grid { grid-template-columns: repeat(2, 1fr); }
       .about-grid, .contact-grid { gap: 35px; }
     }
@@ -445,8 +458,8 @@
       .services-grid { grid-template-columns: 1fr; }
       .project { grid-template-columns: 42px 1fr; gap: 13px; }
       .project-link { grid-column: 2; justify-self: start; margin-top: 7px; }
-      .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .client { min-height: 95px; padding: 12px; font-size: 12px; }
+      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .client { padding: 14px; font-size: 12px; border-radius: 6px; }
       .approach-grid { grid-template-columns: 1fr 1fr; gap: 25px 17px; }
       .contact-row { grid-template-columns: 100px 1fr; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -504,6 +517,10 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects" data-en="Explore our work" data-ta="எங்கள் பணிகளைப் பாருங்கள்">Explore our work</a>
             <a class="btn btn-outline" href="#contact" data-en="Start a conversation" data-ta="தொடர்புகொள்ளுங்கள்">Start a conversation</a>
+            <a class="btn btn-outline catalogue-btn"
+               href="assets/catalogue/SSS-Software-Systems-Catalogue.pdf"
+               download="SSS-Software-Systems-Catalogue.pdf"
+               data-en="Download Catalogue" data-ta="வணிக பட்டியலைப் பதிவிறக்க">Download Catalogue</a>
           </div>
         </div>
       </div>
@@ -614,8 +631,14 @@
               <h3>Kasikannu Catering World</h3>
               <p data-en="Catering cost estimation, ingredient planning and menu-based calculations to support event preparation." data-ta="நிகழ்ச்சி தயாரிப்புக்கு உதவும் கேட்டரிங் செலவு மதிப்பீடு, மூலப்பொருள் திட்டமிடல் மற்றும் மெனு அடிப்படையிலான கணக்கீடுகள்.">Catering cost estimation, ingredient planning and menu-based calculations to support event preparation.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://drive.google.com/file/d/1BkyaEpZlLkPYKG4O31Y5FbIeAYhklxp1/view?usp=sharing"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
 
           <article class="project">
             <div class="project-no">02</div>
@@ -624,8 +647,14 @@
               <h3>Ennwyn Caterers</h3>
               <p data-en="Combo and ingredient management to organise catering packages and preparation requirements." data-ta="கேட்டரிங் பேக்கேஜ்கள் மற்றும் தயாரிப்புத் தேவைகளை ஒழுங்குபடுத்தும் காம்போ மற்றும் மூலப்பொருள் மேலாண்மை.">Combo and ingredient management to organise catering packages and preparation requirements.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://drive.google.com/file/d/1l3G3uJsldJiBo2A_7czUmlSh71hv_Egy/view?usp=sharing"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
 
           <article class="project">
             <div class="project-no">03</div>
@@ -634,8 +663,14 @@
               <h3>Kamalambal Catering Services</h3>
               <p data-en="Event and menu consolidation with calendar visibility, WhatsApp automation and business analytics." data-ta="நிகழ்ச்சி மற்றும் மெனு ஒருங்கிணைப்பு, காலண்டர் பார்வை, WhatsApp தானியக்கம் மற்றும் வணிகப் பகுப்பாய்வு.">Event and menu consolidation with calendar visibility, WhatsApp automation and business analytics.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://drive.google.com/file/d/1XTyrdSJeN2qU3uy7eX9GfXg1YhR-eODp/view?usp=sharing"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
 
           <article class="project">
             <div class="project-no">04</div>
@@ -644,8 +679,14 @@
               <h3>Amman Catering</h3>
               <p data-en="Digital diary for event records, payment tracking and follow-up reminders." data-ta="நிகழ்ச்சிப் பதிவுகள், கட்டணக் கண்காணிப்பு மற்றும் தொடர்நினைவூட்டல்களுக்கான டிஜிட்டல் டைரி.">Digital diary for event records, payment tracking and follow-up reminders.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://drive.google.com/file/d/1rwLreSFWhFjRMUAnUH1ngln4LYsakwu8/view?usp=sharing"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
 
           <article class="project">
             <div class="project-no">05</div>
@@ -684,8 +725,14 @@
               <h3>ARSWORLD</h3>
               <p data-en="E-commerce platform for electronics product discovery and online sales." data-ta="எலக்ட்ரானிக்ஸ் பொருட்களைப் பார்வையிடவும் ஆன்லைனில் விற்பனை செய்யவும் உருவாக்கப்பட்ட மின்னணு வணிகத் தளம்.">E-commerce platform for electronics product discovery and online sales.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://arsworld.vercel.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
 
           <article class="project">
             <div class="project-no">09</div>
@@ -694,8 +741,14 @@
               <h3>Ramyaa's Homemade Food</h3>
               <p data-en="Online ordering experience for homemade food products." data-ta="வீட்டில் தயாரிக்கப்படும் உணவுப் பொருட்களுக்கான ஆன்லைன் ஆர்டர் தளம்.">Online ordering experience for homemade food products.</p>
             </div>
-            <a class="project-link" href="#contact" data-en="Request a demo" data-ta="டெமோ கேட்க">Request a demo</a>
-          </article>
+<a class="project-link"
+   href="https://ramyaas-food.vercel.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-en="View Live Demo ↗"
+   data-ta="நேரடி டெமோ பார்க்க ↗">
+   View Live Demo ↗
+</a>          </article>
         </div>
       </div>
     </section>
@@ -720,8 +773,8 @@
           <div class="client" data-logo="arsworld.png">ARSWORLD</div>
           <div class="client" data-logo="ramyaas.png">Ramyaa's Homemade Food</div>
         </div>
-        <p class="client-note" data-en="Client names are displayed as text until their approved logo files are added." data-ta="அங்கீகரிக்கப்பட்ட லோகோ கோப்புகள் சேர்க்கப்படும் வரை வாடிக்கையாளர் பெயர்கள் உரையாகக் காட்டப்படும்.">
-          Client names are displayed as text until their approved logo files are added.
+        <p class="client-note" data-en="We appreciate the businesses that have placed their trust in SSS Software Systems." data-ta="SSS Software Systems மீது நம்பிக்கை வைத்துள்ள வணிகங்களுக்கு எங்கள் நன்றிகள்.">
+          We appreciate the businesses that have placed their trust in SSS Software Systems.
         </p>
       </div>
     </section>
